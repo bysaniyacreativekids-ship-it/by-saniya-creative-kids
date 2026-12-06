@@ -3,158 +3,750 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>By Saniya Creative Kids | Children's Storybooks & Coloring Books</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>By Saniya Creative Kids | Children's Storybooks &amp; Coloring Books</title>
+  <meta
+    name="description"
+    content="By Saniya Creative Kids creates children's storybooks and coloring books, including Luna's Perfect World and Christmas Coloring Book for Kids."
+  />
+  <meta property="og:title" content="By Saniya Creative Kids" />
+  <meta
+    property="og:description"
+    content="Little Books, Big Imagination! Storybooks and coloring books for kids by Saniya Creative Kids."
+  />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:url"
+    content="https://bysaniyacreativekids-ship-it.github.io/by-saniya-creative-kids/"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: #FFFDF8;
-      color: #2D3748;
+    :root {
+      --cream: #F7E9D7;
+      --sage: #D8E8D5;
+      --blush: #F4D4D5;
+      --lavender: #D9DDF3;
+      --ink: #4A3525;
+      --ink-soft: #6E5440;
+      --surface: #FFFDF9;
+      --border: rgba(74, 53, 37, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 10px 28px rgba(74, 53, 37, 0.08);
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Fredoka', sans-serif;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 233, 215, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--ink);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--cream);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    /* 1. Hero */
+    .hero {
+      padding: 56px 0 64px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--blush) 55%, var(--sage) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      max-width: 560px;
+    }
+
+    .hero-art {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto 10px;
+    }
+
+    .hero-art span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    /* 2. Our Books */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-frame {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    .cover-frame img {
+      max-height: 300px;
+      width: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(74, 53, 37, 0.12);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--sage);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .book-card:nth-child(2) .tag {
+      background: var(--blush);
+    }
+
+    .book-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .book-card p {
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    /* 3. Inside Our Books */
+    .inside-section {
+      background: var(--sage);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      border: 1px solid var(--border);
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .sample-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sample-box {
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .sample-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .sample-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .sample-sub {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* 4. Why Choose Our Books */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .reason-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .reason-card:nth-child(1) { background: var(--blush); }
+    .reason-card:nth-child(2) { background: var(--lavender); }
+    .reason-card:nth-child(3) { background: var(--sage); }
+
+    .reason-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .reason-card p {
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    /* 5. About & 6. Contact/Instagram */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card.lavender-card {
+      background: var(--lavender);
+    }
+
+    .info-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    /* 7. Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .hero-card,
+      .books-grid,
+      .reasons-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .samples-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav-wrap {
+        padding: 10px 0;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 0.88rem;
+      }
+
+      .samples-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-[#FFFDF8]/90 backdrop-blur-md border-b border-amber-100">
-    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
-      <a href="#" class="brand-font text-2xl font-bold text-amber-600 tracking-tight">
-        By Saniya <span class="text-teal-600">Creative Kids</span>
-      </a>
-      <nav class="flex items-center gap-6 text-sm font-bold text-slate-600">
-        <a href="#books" class="hover:text-amber-600 transition">Books</a>
-        <a href="#about" class="hover:text-amber-600 transition">About</a>
-        <a href="https://www.amazon.com/stores/Saniya-Creative-Kids/author/B0HTZFGM27" target="_blank" rel="noopener"
-           class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-full shadow-sm transition">
-          Amazon Author Page
-        </a>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand-name" href="#">By Saniya Creative Kids</a>
+      <nav aria-label="Primary">
+        <a href="#books">Our Books</a>
+        <a href="#inside">Inside</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#about">About</a>
+        <a href="#connect">Instagram</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-5xl mx-auto px-5 pt-14 pb-16 text-center">
-    <span class="inline-block bg-teal-100 text-teal-800 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
-      Stories & Coloring Adventures for Kids
-    </span>
-    <h1 class="text-4xl sm:text-5xl font-bold text-slate-800 leading-tight max-w-2xl mx-auto">
-      Sparking Imagination, One Page at a Time.
-    </h1>
-    <p class="mt-4 text-lg text-slate-600 max-w-xl mx-auto">
-      Thoughtfully illustrated storybooks and screen-free coloring books designed to inspire creativity, kindness, and joy in young readers.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href="#books" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-7 py-3.5 rounded-full shadow-md transition">
-        Explore Our Books
-      </a>
-      <a href="https://www.instagram.com/saniyacreativekids/" target="_blank" rel="noopener" class="bg-white hover:bg-amber-50 text-slate-700 border border-amber-200 font-bold px-7 py-3.5 rounded-full transition">
-        Follow on Instagram
-      </a>
-    </div>
-  </section>
-
-  <!-- Books Showcase -->
-  <section id="books" class="max-w-5xl mx-auto px-5 py-12">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-slate-800">Published Books</h2>
-      <p class="text-slate-500 mt-1">Available worldwide on Amazon</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      
-      <!-- Book 1: Luna's Perfect World -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-        <div>
-          <!-- Replace src with your actual cover image path -->
-          <div class="aspect-[3/4] w-48 mx-auto mb-6 rounded-2xl overflow-hidden shadow-md bg-amber-50 flex items-center justify-center border border-amber-100">
-            <img src="luna-cover.jpg" alt="Luna's Perfect World Book Cover" 
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                 class="w-full h-full object-cover" />
-            <div style="display:none;" class="p-4 text-center flex-col items-center justify-center text-amber-800 font-bold text-sm">
-              <span>Luna's Perfect World</span>
-              <span class="text-xs font-normal text-amber-600 mt-1">(Add luna-cover.jpg)</span>
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <h1>Little Books, Big Imagination!</h1>
+            <p>
+              Thoughtfully illustrated storybooks and screen-free coloring books by
+              By Saniya Creative Kids, created to spark curiosity, warmth, and
+              everyday creativity for young readers.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#books">Explore Our Books</a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.amazon.com/stores/Saniya-Creative-Kids/author/B0HTZFGM27"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Amazon Author Page
+              </a>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 mb-2">
-            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Storybook</span>
-            <span class="text-xs font-semibold text-slate-400">Ages 6–10 • Paperback</span>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="26" width="180" height="104" rx="18" fill="#F7E9D7" stroke="#4A3525" stroke-width="3" />
+              <path d="M110 26V130" stroke="#4A3525" stroke-width="3" stroke-dasharray="5 5" />
+              <circle cx="66" cy="66" r="14" fill="#F4D4D5" stroke="#4A3525" stroke-width="2.5" />
+              <path d="M46 102C52 88 78 88 86 102" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M148 52L153 63L165 65L156 73L158 85L148 79L138 85L140 73L131 65L143 63L148 52Z" fill="#D8E8D5" stroke="#4A3525" stroke-width="2.5" />
+            </svg>
+            <span>Stories &amp; Coloring Adventures</span>
           </div>
-          <h3 class="text-2xl font-bold text-slate-800">Luna's Perfect World</h3>
-          <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-            A heartwarming watercolor storybook following Luna as she discovers that true magic isn't about everything going according to plan—it's about wonder, curiosity, and the beauty around us.
-          </p>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <!-- Replace # with your Amazon US product link -->
-          <a href="https://www.amazon.com/dp/B0HTZDYH7V" target="_blank" rel="noopener"
-             class="block w-full text-center bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-xl transition">
-            Buy on Amazon
-          </a>
         </div>
       </div>
+    </section>
 
-      <!-- Book 2: Christmas Coloring Book -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-        <div>
-          <!-- Replace src with your actual cover image path -->
-          <div class="aspect-[3/4] w-48 mx-auto mb-6 rounded-2xl overflow-hidden shadow-md bg-rose-50 flex items-center justify-center border border-rose-100">
-            <img src="christmas-cover.jpg" alt="Christmas Coloring Book Cover"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                 class="w-full h-full object-cover" />
-            <div style="display:none;" class="p-4 text-center flex-col items-center justify-center text-rose-800 font-bold text-sm">
-              <span>Christmas Coloring Book</span>
-              <span class="text-xs font-normal text-rose-600 mt-1">(Add christmas-cover.jpg)</span>
+    <!-- 2. Our Books -->
+    <section id="books">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Books</h2>
+          <p>Published on Amazon across paperback and Kindle eBook formats.</p>
+        </div>
+
+        <div class="books-grid">
+          <article class="book-card">
+            <div>
+              <div class="cover-frame">
+                <img
+                  src="luna-cover.jpg"
+                  alt="Luna's Perfect World front cover by Saniya Creative Kids"
+                />
+              </div>
+              <span class="tag">Storybook • Ages 6–10</span>
+              <h3>Luna's Perfect World</h3>
+              <p>
+                A gentle watercolor storybook following Luna as she discovers that
+                real magic isn't about everything going according to plan—it's
+                about curiosity, resilience, and the beauty around us. Available
+                in Paperback and Kindle eBook.
+              </p>
+            </div>
+            <div class="btn-row">
+              <!-- Replace # with your exact Amazon Paperback link for Luna's Perfect World -->
+              <a
+                class="btn btn-primary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Paperback on Amazon
+              </a>
+              <!-- Replace # with your exact Amazon Kindle eBook link for Luna's Perfect World -->
+              <a
+                class="btn btn-secondary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Kindle eBook
+              </a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="cover-frame">
+                <img
+                  src="christmas-cover.jpg"
+                  alt="Christmas Coloring Book for Kids Ages 3-6 cover by Saniya Creative Kids"
+                />
+              </div>
+              <span class="tag">Coloring Book • Ages 3–6</span>
+              <h3>Christmas Coloring Book for Kids</h3>
+              <p>
+                25 cute and easy festive illustrations featuring Santa, cheerful
+                reindeer, snowmen, and holiday treats, designed with bold lines
+                and single-sided pages for young hands.
+              </p>
+            </div>
+            <div class="btn-row">
+              <!-- Replace # with your exact Amazon link for Christmas Coloring Book for Kids -->
+              <a
+                class="btn btn-primary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buy on Amazon
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Inside Our Books -->
+    <section id="inside">
+      <div class="container">
+        <div class="inside-section">
+          <div class="section-head">
+            <h2>Inside Our Books</h2>
+            <p>
+              A closer look at sample interior pages from our story and coloring
+              releases.
+            </p>
+          </div>
+
+          <div class="samples-grid">
+            <div class="sample-card">
+              <div class="sample-box">
+                <img
+                  src="luna-sample-1.jpg"
+                  alt="Sample interior illustration from Luna's Perfect World"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <span style="display:none;">Upload <code>luna-sample-1.jpg</code></span>
+              </div>
+              <div class="sample-title">Luna's Perfect World</div>
+              <div class="sample-sub">Watercolor story spread</div>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-box">
+                <img
+                  src="luna-sample-2.jpg"
+                  alt="Second sample page from Luna's Perfect World"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <span style="display:none;">Upload <code>luna-sample-2.jpg</code></span>
+              </div>
+              <div class="sample-title">Luna's Perfect World</div>
+              <div class="sample-sub">Illustrated story moment</div>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-box">
+                <img
+                  src="christmas-sample-1.jpg"
+                  alt="Sample coloring page from Christmas Coloring Book for Kids"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <span style="display:none;">Upload <code>christmas-sample-1.jpg</code></span>
+              </div>
+              <div class="sample-title">Christmas Coloring Book</div>
+              <div class="sample-sub">Bold-line coloring page</div>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-box">
+                <img
+                  src="christmas-sample-2.jpg"
+                  alt="Second sample coloring page from Christmas Coloring Book for Kids"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <span style="display:none;">Upload <code>christmas-sample-2.jpg</code></span>
+              </div>
+              <div class="sample-title">Christmas Coloring Book</div>
+              <div class="sample-sub">Single-sided activity page</div>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 mb-2">
-            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Coloring Book</span>
-            <span class="text-xs font-semibold text-slate-400">Ages 3–6 • $9.99 USD</span>
-          </div>
-          <h3 class="text-2xl font-bold text-slate-800">Christmas Coloring Book for Kids</h3>
-          <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-            25 cute and easy festive illustrations featuring Santa, cheerful reindeer, snowmen, and holiday treats. Bold lines and single-sided pages make it ideal for little hands and crayons.
-          </p>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <!-- Replace # with your Amazon US product link -->
-          <a href="https://www.amazon.com/dp/B0HTTJH741" target="_blank" rel="noopener"
-             class="block w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition">
-            Buy on Amazon ($9.99)
-          </a>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- 4. Why Choose Our Books? -->
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose Our Books?</h2>
+          <p>Thoughtful details built for young readers and families.</p>
+        </div>
 
-  <!-- About Section -->
-  <section id="about" class="max-w-4xl mx-auto px-5 py-16">
-    <div class="bg-amber-50/80 border border-amber-200/70 rounded-3xl p-8 sm:p-10 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">About By Saniya Creative Kids</h2>
-      <p class="mt-4 text-slate-600 leading-relaxed max-w-2xl mx-auto">
-        <strong>By Saniya Creative Kids</strong> was created with a simple goal: to give children meaningful, joyful stories and engaging offline activities. Every book is crafted to encourage young readers to dream big, stay curious, and express their creativity.
-      </p>
-    </div>
-  </section>
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <h3>Age-Appropriate Pages</h3>
+            <p>
+              Designed specifically for early coloring fun (ages 3–6) and
+              relatable illustrated storytelling (ages 6–10).
+            </p>
+          </div>
+          <div class="reason-card">
+            <h3>Screen-Free Creativity</h3>
+            <p>
+              Encourages hands-on imagination, quiet reading moments, and
+              creative expression away from screens.
+            </p>
+          </div>
+          <div class="reason-card">
+            <h3>Warm, Friendly Art</h3>
+            <p>
+              Soft watercolor scenes and clear, approachable illustrations that
+              keep young minds engaged from page to page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-amber-100 py-8 text-center text-sm text-slate-500">
-    <p class="font-bold text-slate-700">By Saniya Creative Kids</p>
-    <div class="mt-2 flex justify-center gap-5">
-      <a href="https://www.amazon.com/stores/Saniya-Creative-Kids/author/B0HTZFGM27" target="_blank" rel="noopener" class="hover:text-amber-600">Amazon Author Page</a>
-      <span>•</span>
-      <a href="https://www.instagram.com/saniyacreativekids/" target="_blank" rel="noopener" class="hover:text-amber-600">Instagram</a>
+    <!-- 5. About the Creator & 6. Contact and Instagram -->
+    <section id="about">
+      <div class="container">
+        <div class="split-grid">
+          <div class="info-card">
+            <h2>About the Creator</h2>
+            <p>
+              <strong>By Saniya Creative Kids</strong> was created to share
+              meaningful stories and playful coloring books that help children
+              feel curious, confident, and inspired.
+            </p>
+            <p>
+              Every book is crafted with care so kids can enjoy stories and
+              activities that feel welcoming, imaginative, and fun.
+            </p>
+          </div>
+
+          <div id="connect" class="info-card lavender-card">
+            <h2>Contact &amp; Instagram</h2>
+            <p>
+              Follow along for new book releases, cover peeks, and updates from
+              By Saniya Creative Kids.
+            </p>
+            <div class="btn-row">
+              <!-- Replace href with your exact Instagram profile URL -->
+              <a
+                class="btn btn-primary"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Follow on Instagram
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.amazon.com/stores/Saniya-Creative-Kids/author/B0HTZFGM27"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Author Storefront
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Simple Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 By Saniya Creative Kids. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#books">Books</a>
+        <a
+          href="https://www.amazon.com/stores/Saniya-Creative-Kids/author/B0HTZFGM27"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Amazon
+        </a>
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </div>
     </div>
-    <p class="mt-4 text-xs text-slate-400">© 2026 By Saniya Creative Kids. All rights reserved.</p>
   </footer>
-
 </body>
 </html>
